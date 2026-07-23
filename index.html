@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conceptos y Fundamentos de VLANs en Redes Cisco</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="web-publication">
+    <header>
+        <span class="badge">
+            <span class="live-dot"></span> CCNA 3 & 4 — Módulo 8 (Objetivo 8.1)
+        </span>
+        <h1>Redes de Área Local Virtuales (VLANs): Segmentación Inteligente</h1>
+        <div class="meta-info">Por: <strong>Juan Emiliano Corona Peña</strong> | Publicación Web Académica</div>
+    </header>
+
+    <main>
+        <p>Conforme las organizaciones crecen, conectar todos los equipos a un mismo switch sin ningún control se convierte en un dolor de cabeza. Las tormentas de broadcast, los problemas de seguridad y el desorden de tráfico terminan por alentar la red. Para resolver esto de raíz, en la arquitectura Cisco utilizamos un concepto clave: <strong>las VLANs (Virtual Local Area Networks)</strong>.</p>
+        <p>En esta publicación explicaré en palabras sencillas qué son las VLANs, por qué son indispensables en el diseño de redes modernas, cómo dividen los dominios de difusión y cuáles son los tipos de VLANs más comunes que configuramos en los switches.</p>
+
+        <h2>1. ¿Qué es una VLAN y por qué la necesitamos?</h2>
+        <p>Una VLAN es básicamente una subred lógica que agrupa un conjunto de dispositivos dentro de una o varias redes físicas, sin importar su ubicación física real. En términos prácticos, nos permite hacer que equipos conectados al mismo switch se comporten como si estuvieran en switches separados, o que computadoras en diferentes pisos o edificios pertenezcan a la misma red de trabajo.</p>
+        <p>Sin VLANs, todos los puertos de un switch de Capa 2 pertenecen al mismo <strong>dominio de difusión (broadcast)</strong>. Esto significa que si una computadora envía un mensaje de broadcast, el switch lo replicará por todos sus puertos, consumiendo procesador y ancho de banda innecesario en equipos que ni siquiera necesitan esa información.</p>
+
+        <!-- SIMULACIÓN ANIMADA DE TRÁFICO ENTRE VLANS -->
+        <!-- SIMULACIÓN ANIMADA DE CONMUTACIÓN DE VLANS MULTIDISPOSITIVO -->
+        <div class="vlan-simulation-card">
+            <h4>Simulación de Aislamiento por VLANs (Switch Central)</h4>
+            
+            <div class="vlan-diagram">
+                <!-- Switch Central -->
+                <div class="switch-core">
+                    <span>SWITCH CATALYST</span>
+                    <div class="vlan-tags">
+                        <span class="tag-v10">VLAN 10</span>
+                        <span class="tag-v20">VLAN 20</span>
+                    </div>
+                </div>
+
+                <!-- Dispositivos Conectados -->
+                <div class="devices-grid">
+                    <div class="device-node vlan10-node">
+                        <div class="status-led led-blue"></div>
+                        <span>PC-1 (Ventas)</span>
+                        <small>VLAN 10</small>
+                    </div>
+
+                    <div class="device-node vlan20-node">
+                        <div class="status-led led-purple"></div>
+                        <span>PC-2 (Finanzas)</span>
+                        <small>VLAN 20</small>
+                    </div>
+
+                    <div class="device-node vlan10-node">
+                        <div class="status-led led-blue"></div>
+                        <span>PC-3 (Ventas)</span>
+                        <small>VLAN 10</small>
+                    </div>
+
+                    <div class="device-node vlan20-node">
+                        <div class="status-led led-purple"></div>
+                        <span>PC-4 (Finanzas)</span>
+                        <small>VLAN 20</small>
+                    </div>
+                </div>
+
+                <!-- Cables y Flujo de Paquetes -->
+                <div class="animated-cable cable-left-blue">
+                    <div class="packet packet-blue"></div>
+                </div>
+                <div class="animated-cable cable-right-blue">
+                    <div class="packet packet-blue-return"></div>
+                </div>
+
+                <div class="animated-cable cable-left-purple">
+                    <div class="packet packet-purple"></div>
+                </div>
+                <div class="animated-cable cable-right-purple">
+                    <div class="packet packet-purple-return"></div>
+                </div>
+            </div>
+
+            <p class="simulation-legend">
+                <span class="dot-blue"></span> Tráfico VLAN 10 (Ventas) &nbsp;|&nbsp; 
+                <span class="dot-purple"></span> Tráfico VLAN 20 (Finanzas)
+                <br><small>*El switch conmuta el tráfico exclusivamente entre dispositivos asignados a la misma VLAN.</small>
+            </p>
+        </div>
+
+        <h2>2. Beneficios Clave de Implementar VLANs</h2>
+        <p>La segmentación mediante VLANs no es solo un capricho de organización, aporta ventajas directas a la infraestructura:</p>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>A. Reducción de los Dominios de Difusión</h3>
+                <p>Al dividir un switch en varias VLANs, fragmentamos el dominio de broadcast global en dominios más pequeños. El tráfico de difusión generado en una VLAN se queda estrictamente dentro de ella y no molesta a los demás segmentos.</p>
+            </div>
+            <div class="card">
+                <h3>B. Mayor Seguridad y Control de Acceso</h3>
+                <p>Los datos confidenciales (por ejemplo, del departamento de Finanzas o Recursos Humanos) se aíslan del resto de la red. Los usuarios de una VLAN no pueden comunicarse directamente con los de otra VLAN a menos que un router o un switch de Capa 3 autorice el enrutamiento entre ellas.</p>
+            </div>
+            <div class="card">
+                <h3>C. Reducción de Costos y Eficiencia de Equipos</h3>
+                <p>No hace falta comprar switches físicos independientes para cada departamento de una empresa. Podemos usar un solo switch de alta densidad y dividirlo lógicamente, aprovechando al máximo los puertos disponibles.</p>
+            </div>
+            <div class="card">
+                <h3>D. Flexibilidad Geográfica y Flexibilidad de Trabajo</h3>
+                <p>Permite agrupar usuarios por proyectos o departamentos y no por su ubicación física. Un desarrollador puede estar en el piso 1 y otro en el piso 4, y ambos pueden pertenecer a la misma VLAN de Desarrollo sin problemas.</p>
+            </div>
+        </div>
+
+        <h2>3. Tipos Principales de VLANs en Cisco</h2>
+        <p>Dentro de la configuración de un switch Cisco, las VLANs se categorizan según la función o el tipo de tráfico que transportan:</p>
+
+        <ul>
+            <li><strong>VLAN de Datos (o de Usuario):</strong> Es la VLAN configurada para transportar únicamente el tráfico generado por los usuarios finales (navegación web, correo electrónico, transferencia de archivos, etc.).</li>
+            <li><strong>VLAN por Defecto (Default VLAN):</strong> Es la VLAN a la que pertenecen todos los puertos del switch al sacarlo de la caja. En equipos Cisco es la <strong>VLAN 1</strong>. No se puede eliminar ni renombrar.</li>
+            <li><strong>VLAN Nativa (Native VLAN):</strong> Se utiliza en los enlaces troncales (trunks) para identificar el tráfico que viaja sin etiqueta (untagged). Por defecto también es la VLAN 1, aunque la buena práctica recomienda cambiarla por seguridad.</li>
+            <li><strong>VLAN de Gestión (Management VLAN):</strong> Es la VLAN configurada con una dirección IP (SVI) para que los administradores de red puedan conectarse remotamente al switch mediante SSH o Telnet para su configuración.</li>
+            <li><strong>VLAN de Voz:</strong> Diseñada de forma exclusiva para transportar el tráfico de telefonía IP (VoIP). Requiere prioridad especial (QoS) y un ancho de banda garantizado para evitar retrasos o cortes en las llamadas.</li>
+        </ul>
+
+        <h2>4. Cuadro Comparativo de Tráfico de Red</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Escenario</th>
+                        <th>Dominio de Difusión</th>
+                        <th>Nivel de Seguridad</th>
+                        <th>Necesita Enrutamiento (Capa 3)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Red Plana (Sin VLANs)</strong></td>
+                        <td>1 Dominio Global para todo el switch</td>
+                        <td>Bajo (Todos ven el tráfico de todos)</td>
+                        <td>No (Todos están en la misma subred)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Red Segmentada (Con VLANs)</strong></td>
+                        <td>1 Dominio Independiente por cada VLAN</td>
+                        <td>Alto (Tráfico aislado lógicamente)</td>
+                        <td>Sí (Para comunicar una VLAN con otra)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="alert-box">
+            <h4> Conclusión personal</h4>
+            <p>Las VLANs representan la herramienta fundamental de orden y seguridad en las LAN empresariales. Nos permiten tomar una red física caótica y convertirla en una infraestructura lógica, segura, eficiente y fácil de administrar.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Juan Emiliano Corona Peña | Universidad Simón Bolívar</p>
+        <p>Publicación elaborada con base en el Módulo 8 del libro CCNA 3 y 4 de Cisco.</p>
+    </footer>
+</div>
+
+</body>
+</html>
